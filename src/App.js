@@ -48,7 +48,7 @@ class App extends Component {
     // Join funcs: clear out any existing words, add new words, animate entrance and update
     words.exit()
       .transition()
-      .duration(1000)
+      .duration(3000)
       .style("font-size", "1px")
       .remove();
 
@@ -63,13 +63,13 @@ class App extends Component {
       .style("font-family", "Times New Roman");
 
     enter.transition()
-      .duration(1000)
-      .ease(d3.easeBackOut)
+      .duration(3000)
+      .ease(d3.easeCubicInOut)
       .style("font-size", d => `${fScale(d[1])}px`);
 
     words.transition()
-      .duration(1000)
-      .ease(d3.easeBackInOut)
+      .duration(3000)
+      .ease(d3.easeCubicInOut)
       .attr("x", (_, i) => xScale(i))
       .attr("y", margin.top)
       .style("font-family", "Times New Roman") 
